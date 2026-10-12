@@ -94,6 +94,7 @@ PROMPT_CACHE_MODELS: list[str] = [
     "claude-opus-4",
     # Anthropic Haiku 4.5 variants (dash only; official IDs use hyphens)
     "claude-haiku-4-5",
+    "claude-haiku-5-5",
     "claude-opus-4-5",
     "claude-opus-4-6",
 ]

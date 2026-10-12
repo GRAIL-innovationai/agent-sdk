@@ -66,6 +66,8 @@ def test_reasoning_effort_support(model, expected_reasoning):
         ("bedrock/anthropic.claude-3-opus-20240229-v1:0", True),
         ("claude-sonnet-4-5", True),
         ("claude-opus-4-5", True),
+        ("claude-haiku-5-5", True),
+        ("anthropic/claude-haiku-5-5", True),
         # User-facing model names (no provider prefix)
         ("anthropic.claude-3-5-sonnet-20241022", True),
         ("anthropic.claude-3-haiku-20240307", True),

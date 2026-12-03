@@ -519,6 +519,15 @@ Review the changes and make sure they are as expected (correct indentation, no d
     )
 
 
+def test_insert_keeps_file_permissions(editor):
+    editor, test_file = editor
+    test_file.chmod(0o666)
+    editor(
+        command="insert", path=str(test_file), insert_line=1, new_str="Inserted line"
+    )
+    assert test_file.stat().st_mode & 0o777 == 0o666
+
+
 def test_insert_invalid_line(editor):
     editor, test_file = editor
     with pytest.raises(EditorToolParameterInvalidError) as exc_info:

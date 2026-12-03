@@ -518,7 +518,9 @@ class FileEditor:
                     temp_file.write(line)
                     history_lines.append(line)
 
-        # Move temporary file to original location
+        # Move temporary file to original location, keeping the original's
+        # permissions (temp files are created 0600)
+        shutil.copymode(path, temp_file.name)
         shutil.move(temp_file.name, path)
 
         # Read just the snippet range
